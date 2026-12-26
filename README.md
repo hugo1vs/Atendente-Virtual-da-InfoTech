@@ -27,3 +27,30 @@ flowchart TD
     P --> |Sim|L
     P --> |Não|M
 ```
+
+## Primeira versão
+
+- Estoque: consulta o estoque ao mysql por uma ferramenta com sql, informando a próxima remessa quando o item não estiver disponível.
+- Dúvidas e conselhos: pesquisa em sites de refêrencia, com o tom ajustado ao nível de conhecimento do cliente.
+- Atendimento humano: a conversa tem três estados (bot, aguardando-humano e humano). O agente não envia mensagens enquanto o atendente não liberar.
+- Alternativas: quando a peça não está em estoque, o agente sugere uma parecida que esteja disponível.
+
+## Regras do agente
+
+- Nunca inventar preço, estoque ou data. Se não souber, dizer que vai confirmar com a equipe.
+- Em consertos, não prometer preço nem prazo
+
+## Tecnologias planejadas
+
+- LLM: DeepSeek V4 Flash
+- Banco de dados: MySql
+
+## Próximas versões
+
+- Aviso de chegada de estoque, somente com a autorização do cliente (LGPD)
+- RAG para textos como perguntas frequentes, garantia e guias de manutenção
+- Banco não relacional para controle das requisições da API
+
+## Como rodar
+
+Será documentado quando houver código.
