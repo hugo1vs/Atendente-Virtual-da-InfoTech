@@ -11,13 +11,14 @@ Em desenvolvimento: só o escopo e o diagrama estão prontos.
 flowchart TD
     A[Lead Chega] --> B[Agente recepciona o Lead]
     B --> C{A loja tem o produto ou faz o serviço?}
-    C --> |Sim|D{É peça ou conserto?}
+    C --> |Sim|D{É peça ou concerto?}
     C --> |Não|E[Diz que a loja não faz e oferece chamar um atendente]
     D --> |Peça|F[Consulta o estoque no banco]
-    D --> |Conserto|G[Pergunta aparelho, modelo e defeito]
+    D --> |Concerto|G[Pergunta aparelho, modelo e defeito]
     F --> H{Tem em estoque?}
     H --> |Sim|I{Pergunta se o Lead quer seguir com a compra?}
-    H --> |Não|J[Oferece uma peça parecida que esteja em estoque]
+    H --> |Não|K[Informa a próxima remessa]
+    K --> J[Oferece uma peça parecida que esteja em estoque]
     I --> |Sim|L[Encaminha para um atendente]
     I --> |Não|M[Encerra com educação]
     G --> N[Encaminha para a equipe]
