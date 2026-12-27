@@ -34,12 +34,17 @@ def consultar_estoque(nome_produto):
     if not conexao:
         return None
 
-    cursor = conexao.cursor()
+    cursor = conexao.cursor(dictionary = True)
 
     try:
-        query = "SELECT nome, quantidade, previsao_remessa FROM produtos WHERE nome LIKE %s"
+        query = "SELECT nome, marca, categoria, quantidade, previsao_remessa FROM produtos WHERE nome LIKE %s"
         cursor.execute(query, (f'%{nome_produto}%',))
         resultado = cursor.fetchall()
+
+        #formatar a data para aaaa-mm-dd
+        for produto in resultado:
+            if produto['previsao_remessa'] is not None:
+                produto['previsao_remessa'] = str(produto['previsao_remessa'])
 
     except mysql.connector.Error as error:
         print(f'\033[1;31mErro: {error}\033[m')
